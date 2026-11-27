@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c3c">
+<title>AulaNova | Aprende con IA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#f3f6fc;
+color:#172554;
+}
+header{
+background:#101c3c;
+color:white;
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#60a5fa}
+header p{font-size:13px;color:#cbd5e1}
+.hero{
+background:linear-gradient(130deg,#101c3c,#1d4ed8);
+color:white;
+padding:55px 7%;
+}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero p{color:#dbeafe;line-height:1.6}
+.container{max-width:1150px;margin:auto;padding:25px 18px}
+.section-title{margin:25px 0 15px;font-size:22px}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 15px #1725540d;
+border:1px solid #e2e8f0;
+}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px}
+.card p{font-size:13px;color:#64748b}
+.panel{
+background:white;
+padding:22px;
+border-radius:16px;
+margin-top:20px;
+box-shadow:0 4px 15px #1725540d;
+}
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+margin:8px 0 13px;
+font-size:15px;
+font-family:inherit;
+}
+button{
+background:#2563eb;
+color:white;
+padding:13px 19px;
+border:0;
+border-radius:9px;
+cursor:pointer;
+font-size:15px;
+font-weight:bold;
+}
+button:hover{background:#1d4ed8}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#eaf1ff;color:#1d4ed8}
+.answer{
+background:#f1f5f9;
+padding:17px;
+border-radius:10px;
+margin-top:15px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+.hidden{display:none}
+footer{
+text-align:center;
+padding:30px;
+color:#64748b;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Aula<span>Nova</span> ✦</div>
+<p>Tu aprendizaje, potenciado por inteligencia artificial.</p>
+</header>
+
+<section class="hero">
+<h1>¡Bienvenido a AulaNova! 🚀</h1>
+<p>Aprende, practica y descubre nuevas formas de estudiar.<br>
+Tu asistente educativo con inteligencia artificial.</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">📚 Explora tus materias</h2>
+
+<div class="cards">
+<div class="card"><div class="emoji">📐</div><h3>Matemáticas</h3><p>Números, operaciones y problemas.</p></div>
+<div class="card"><div class="emoji">🧪</div><h3>Ciencias</h3><p>Descubre cómo funciona el mundo.</p></div>
+<div class="card"><div class="emoji">🌎</div><h3>Geografía</h3><p>Países, continentes y naturaleza.</p></div>
+<div class="card"><div class="emoji">📖</div><h3>Lengua</h3><p>Lectura, escritura y gramática.</p></div>
+<div class="card"><div class="emoji">🏛️</div><h3>Historia</h3><p>Conoce acontecimientos del pasado.</p></div>
+<div class="card"><div class="emoji">💻</div><h3>Tecnología</h3><p>Aprende sobre el mundo digital.</p></div>
+</div>
+
+<section class="panel">
+<h2>🤖 Asistente educativo IA</h2>
+<p style="color:#64748b;margin:10px 0">Pregunta, solicita explicaciones o pide ayuda con tus tareas.</p>
+
+<label for="question">¿Qué quieres aprender hoy?</label>
+<textarea id="question" rows="4" placeholder="Ejemplo: Explícame qué es la fotosíntesis..."></textarea>
+
+<button id="askButton" onclick="askAI()">Consultar a AulaNova</button>
+<div id="aiResult" class="answer hidden"></div>
+</section>
+
+<section class="panel">
+<h2>✍️ Generador de prácticas</h2>
+<p style="color:#64748b;margin:10px 0">Crea ejercicios para mejorar tus conocimientos.</p>
+
+<label for="subject">Materia</label>
+<select id="subject">
+<option>Matemáticas</option>
+<option>Ciencias</option>
+<option>Geografía</option>
+<option>Lengua</option>
+<option>Historia</option>
+<option>Tecnología</option>
+</select>
+
+<label for="level">Nivel educativo</label>
+<select id="level">
+<option>Primaria</option>
+<option>Secundaria</option>
+<option>Avanzado</option>
+</select>
+
+<button onclick="generatePractice()">Crear práctica</button>
+<div id="practiceResult" class="answer hidden"></div>
+</section>
+
+<section class="panel">
+<h2>📝 Generador de exámenes</h2>
+<p style="color:#64748b;margin:10px 0">Prepara una evaluación de 10 preguntas.</p>
+<button onclick="generateExam()">Generar examen</button>
+<div id="examResult" class="answer hidden"></div>
+</section>
+
+</main>
+
+<footer>
+<strong>AulaNova</strong> · Plataforma educativa con inteligencia artificial.
+<br><br>Aprender nunca fue tan interesante.
+</footer>
+
+<script>
+async function callAI(prompt){
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:prompt})
+});
+
+if(!response.ok){
+throw new Error("Error del servidor: "+response.status);
+}
+
+const data=await response.json();
+return data.reply || data.message || data.response || "No se recibió una respuesta.";
+}
+
+async function runAI(prompt,resultId,button){
+const result=document.getElementById(resultId);
+result.classList.remove("hidden");
+result.textContent="AulaNova está preparando tu respuesta...";
+
+if(button){
+button.disabled=true;
+}
+
+try{
+result.textContent=await callAI(prompt);
+}catch(error){
+result.textContent="No pudimos conectar con AulaNova. Comprueba que el servidor esté funcionando. "+error.message;
+}finally{
+if(button)button.disabled=false;
+}
+}
+
+function askAI(){
+const question=document.getElementById("question").value.trim();
+if(!question){
+alert("Escribe tu pregunta primero.");
+return;
+}
+runAI(question,"aiResult",document.getElementById("askButton"));
+}
+
+function generatePractice(){
+const subject=document.getElementById("subject").value;
+const level=document.getElementById("level").value;
+runAI(
+"Crea una práctica educativa de 5 ejercicios de "+subject+
+" para nivel "+level+". Incluye instrucciones y respuestas al final.",
+"practiceResult"
+);
+}
+
+function generateExam(){
+runAI(
+"Crea un examen educativo de exactamente 10 preguntas de diferentes materias. Incluye opciones A, B, C y D y una clave de respuestas al final.",
+"examResult"
+);
+}
+</script>
+
+</body>
+</html>
