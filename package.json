@@ -1,6 +1,7 @@
+
 {
   "name": "aulanova-ia",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +9,7 @@
   },
   "dependencies": {
     "express": "^5.1.0",
-    "express-rate-limit": "^8.1.0",
-    "openai": "^5.20.0"
+    "openai": "^5.0.0",
+    "express-rate-limit": "^8.1.0"
   }
 }
