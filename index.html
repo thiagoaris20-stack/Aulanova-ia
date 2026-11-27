@@ -1,0 +1,717 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>AulaNova | Aprende con IA</title>
+
+<style>
+:root {
+  --navy:#172554;
+  --blue:#2563eb;
+  --cyan:#06b6d4;
+  --bg:#f3f6fc;
+  --white:#fff;
+  --text:#172033;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --green:#16a34a;
+  --red:#dc2626;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header {
+  background:linear-gradient(120deg,#172554,#2563eb);
+  color:white;
+  padding:23px 18px;
+}
+
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+}
+
+.logo span {color:#67e8f9}
+
+.tagline {
+  font-size:12px;
+  opacity:.85;
+  margin-top:5px;
+}
+
+.status {
+  font-size:12px;
+  background:#ffffff20;
+  padding:8px 12px;
+  border-radius:30px;
+}
+
+main {
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 15px;
+}
+
+.hero {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  margin:0 0 9px;
+  font-size:27px;
+  color:var(--navy);
+}
+
+.hero p {
+  margin:0;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  box-shadow:0 5px 20px #17255408;
+}
+
+.panel h2 {
+  font-size:18px;
+  margin:0 0 18px;
+  color:var(--navy);
+}
+
+.field {margin-bottom:15px}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+input,select,textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  font-size:14px;
+  outline:none;
+  background:white;
+  color:var(--text);
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #2563eb15;
+}
+
+textarea {
+  min-height:95px;
+  resize:vertical;
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:18px;
+}
+
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 10px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--blue);
+  color:white;
+}
+
+.primary:hover {background:#1d4ed8}
+
+.secondary {
+  background:#eaf1ff;
+  color:#1d4ed8;
+}
+
+.dark {
+  background:var(--navy);
+  color:white;
+}
+
+.result {
+  min-height:350px;
+}
+
+.welcome {
+  text-align:center;
+  padding:55px 15px;
+}
+
+.welcome .emoji {font-size:52px}
+
+.welcome h2 {
+  color:var(--navy);
+  margin:15px 0 8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.output {
+  line-height:1.75;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.output h3 {
+  color:var(--navy);
+  margin-top:23px;
+}
+
+.output ul,.output ol {
+  padding-left:23px;
+}
+
+.loading {
+  text-align:center;
+  padding:60px 10px;
+  color:var(--muted);
+}
+
+.spinner {
+  width:35px;
+  height:35px;
+  border:4px solid #dbeafe;
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  margin:0 auto 15px;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+.error {
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  color:#991b1b;
+  padding:14px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.question {
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:14px;
+}
+
+.question h3 {
+  font-size:15px;
+  margin:0 0 12px;
+}
+
+.option {
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:7px 0;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.option:has(input:checked) {
+  border-color:var(--blue);
+  background:#eff6ff;
+}
+
+.option input {
+  width:auto;
+  margin-top:3px;
+}
+
+.grade {
+  padding:18px;
+  border-radius:12px;
+  background:#eff6ff;
+  text-align:center;
+  margin:18px 0;
+}
+
+.grade strong {
+  font-size:35px;
+  color:var(--blue);
+}
+
+.correct {
+  background:#f0fdf4;
+  border-color:#86efac;
+}
+
+.incorrect {
+  background:#fef2f2;
+  border-color:#fca5a5;
+}
+
+.hidden {display:none!important}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:30px 15px;
+}
+
+@media(max-width:750px) {
+  .layout {grid-template-columns:1fr}
+  .hero h1 {font-size:23px}
+  .header-inner {align-items:flex-start}
+  .status {font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">Aula<span>Nova</span> IA</div>
+      <div class="tagline">Aprende hoy. Construye tu futuro.</div>
+    </div>
+    <div class="status">✦ Profesor inteligente</div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Tu aprendizaje comienza aquí 🚀</h1>
+  <p>
+    Aprende cualquier materia con clases personalizadas,
+    ejemplos, ejercicios y exámenes creados con inteligencia artificial.
+  </p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+  <h2>📚 Configura tu aprendizaje</h2>
+
+  <div class="field">
+    <label for="topic">¿Qué quieres aprender?</label>
+    <input id="topic" maxlength="300"
+      placeholder="Ej. Matemáticas, historia, ciencias...">
+  </div>
+
+  <div class="field">
+    <label for="level">Nivel educativo</label>
+    <select id="level">
+      <option>Principiante</option>
+      <option>Primaria</option>
+      <option>Secundaria</option>
+      <option>Bachillerato</option>
+      <option>Universidad</option>
+      <option>Avanzado</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="country">País</label>
+    <select id="country">
+      <option value="Canadá">Canadá</option>
+      <option value="República Dominicana">República Dominicana</option>
+      <option value="Estados Unidos">Estados Unidos</option>
+      <option value="México">México</option>
+      <option value="Colombia">Colombia</option>
+      <option value="Venezuela">Venezuela</option>
+      <option value="España">España</option>
+      <option value="Argentina">Argentina</option>
+      <option value="Chile">Chile</option>
+      <option value="Perú">Perú</option>
+      <option value="Otro">Otro</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="grading">Escala de calificación</label>
+    <select id="grading">
+      <option value="Porcentaje de 0 a 100">0 a 100</option>
+      <option value="Escala de 0 a 10">0 a 10</option>
+      <option value="Escala de 0 a 20">0 a 20</option>
+      <option value="Escala de 0 a 5">0 a 5</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="details">Material adicional (opcional)</label>
+    <textarea id="details"
+      placeholder="Escribe instrucciones, dudas o contenido que quieras estudiar..."></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="primary" onclick="generate('lesson')">
+      📖 Crear clase
+    </button>
+    <button class="secondary" onclick="generate('practice')">
+      ✏️ Practicar
+    </button>
+    <button class="dark" onclick="generate('exam')">
+      📝 Examen
+    </button>
+    <button class="secondary" onclick="clearAll()">
+      🗑️ Limpiar
+    </button>
+  </div>
+</section>
+
+<section class="panel result">
+  <h2>🎓 Tu aula virtual</h2>
+
+  <div id="welcome" class="welcome">
+    <div class="emoji">🧠</div>
+    <h2>¡Bienvenido a AulaNova!</h2>
+    <p>
+      Escribe un tema y selecciona lo que quieres hacer.
+      Tu profesor virtual preparará una experiencia de aprendizaje.
+    </p>
+  </div>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <strong>AulaNova está preparando tu aprendizaje...</strong>
+    <p>Esto puede tardar unos segundos.</p>
+  </div>
+
+  <div id="error" class="error hidden"></div>
+
+  <div id="output" class="output hidden"></div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  AulaNova IA · Aprende a tu ritmo · Educación para todos
+</footer>
+
+<script>
+const API_URL = "https://aulanova-ia.onrender.com/api/tutor";
+
+let currentQuestions = [];
+let currentAnswers = [];
+let currentAction = "";
+
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  $(id).classList.remove("hidden");
+}
+
+function hide(id) {
+  $(id).classList.add("hidden");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function formatText(text) {
+  return escapeHTML(text)
+    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^# (.*)$/gm, "<h2>$1</h2>")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/^\d+\.\s+(.*)$/gm, "<li>$1</li>")
+    .replace(/^[-*]\s+(.*)$/gm, "<li>$1</li>")
+    .replace(/\n/g, "<br>");
+}
+
+function setLoading() {
+  hide("welcome");
+  hide("error");
+  hide("output");
+  show("loading");
+}
+
+function showError(message) {
+  hide("loading");
+  hide("output");
+  hide("welcome");
+  $("error").textContent = message;
+  show("error");
+}
+
+async function generate(action) {
+  const topic = $("topic").value.trim();
+
+  if (!topic) {
+    $("topic").focus();
+    showError("Primero escribe el tema que quieres aprender.");
+    return;
+  }
+
+  currentAction = action;
+  currentQuestions = [];
+  currentAnswers = [];
+
+  setLoading();
+
+  document.querySelectorAll(".actions button").forEach(b => {
+    b.disabled = true;
+  });
+
+  const payload = {
+    action,
+    topic,
+    details: $("details").value.trim(),
+    level: $("level").value,
+    country: $("country").value,
+    grading: {
+      scale: $("grading").value
+    }
+  };
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const raw = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        "El servidor devolvió una respuesta inválida. Comprueba Render."
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "No se pudo completar la solicitud.");
+    }
+
+    hide("loading");
+
+    if (action === "lesson") {
+      $("output").innerHTML =
+        formatText(data.text || "No se recibió contenido.");
+      show("output");
+    } else {
+      if (!Array.isArray(data.questions)) {
+        throw new Error("El servidor no devolvió preguntas válidas.");
+      }
+
+      currentQuestions = data.questions;
+      currentAnswers = new Array(data.questions.length).fill(null);
+
+      renderQuestions();
+    }
+
+  } catch (error) {
+    showError(
+      error.message ||
+      "No se pudo conectar con AulaNova. Inténtalo nuevamente."
+    );
+  } finally {
+    document.querySelectorAll(".actions button").forEach(b => {
+      b.disabled = false;
+    });
+  }
+}
+
+function renderQuestions() {
+  const output = $("output");
+
+  let html = `
+    <h2>${currentAction === "exam" ? "📝 Examen final" : "✏️ Práctica"}</h2>
+    <p>Responde todas las preguntas antes de finalizar.</p>
+  `;
+
+  currentQuestions.forEach((q, index) => {
+    html += `
+      <div class="question" id="question-${index}">
+        <h3>${index + 1}. ${escapeHTML(q.question)}</h3>
+    `;
+
+    q.options.forEach((option, optionIndex) => {
+      html += `
+        <label class="option">
+          <input
+            type="radio"
+            name="q-${index}"
+            value="${optionIndex}"
+            onchange="selectAnswer(${index},${optionIndex})"
+          >
+          <span>${escapeHTML(option)}</span>
+        </label>
+      `;
+    });
+
+    html += `</div>`;
+  });
+
+  html += `
+    <button class="primary" style="width:100%;margin-top:10px"
+      onclick="finishQuiz()">
+      Finalizar y calificar
+    </button>
+  `;
+
+  output.innerHTML = html;
+  show("output");
+}
+
+function selectAnswer(questionIndex, answerIndex) {
+  currentAnswers[questionIndex] = answerIndex;
+}
+
+function finishQuiz() {
+  if (currentAnswers.some(a => a === null)) {
+    alert("Debes responder todas las preguntas antes de finalizar.");
+    return;
+  }
+
+  let correct = 0;
+
+  currentQuestions.forEach((q, index) => {
+    if (currentAnswers[index] === q.answerIndex) {
+      correct++;
+    }
+  });
+
+  const total = currentQuestions.length;
+  const percentage = Math.round(correct / total * 100);
+
+  const scale = $("grading").value;
+  let score = percentage;
+
+  if (scale.includes("0 a 10")) {
+    score = (percentage / 10).toFixed(1);
+  } else if (scale.includes("0 a 20")) {
+    score = (percentage / 5).toFixed(1);
+  } else if (scale.includes("0 a 5")) {
+    score = (percentage / 20).toFixed(2);
+  }
+
+  let review = `
+    <div class="grade">
+      <h2>¡Terminaste! 🎉</h2>
+      <strong>${score}</strong>
+      <p>${correct} respuestas correctas de ${total}</p>
+      <p>Porcentaje: ${percentage}%</p>
+    </div>
+  `;
+
+  currentQuestions.forEach((q, index) => {
+    const isCorrect =
+      currentAnswers[index] === q.answerIndex;
+
+    review += `
+      <div class="question ${isCorrect ? "correct" : "incorrect"}">
+        <h3>${index + 1}. ${escapeHTML(q.question)}</h3>
+        <p>
+          Tu respuesta:
+          <strong>${escapeHTML(q.options[currentAnswers[index]])}</strong>
+        </p>
+        <p>
+          ${isCorrect ? "✅ Correcto" : "❌ Incorrecto"}
+        </p>
+        ${!isCorrect ? `
+          <p>
+            Respuesta correcta:
+            <strong>${escapeHTML(q.options[q.answerIndex])}</strong>
+          </p>
+        ` : ""}
+      </div>
+    `;
+  });
+
+  review += `
+    <button class="primary" style="width:100%"
+      onclick="generate('${currentAction}')">
+      Volver a intentarlo
+    </button>
+  `;
+
+  $("output").innerHTML = review;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearAll() {
+  $("topic").value = "";
+  $("details").value = "";
+
+  currentQuestions = [];
+  currentAnswers = [];
+
+  hide("loading");
+  hide("error");
+  hide("output");
+  show("welcome");
+}
+</script>
+
+</body>
+</html>
+
