@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c3c">
+<title>AulaNova | Aprende con IA</title>
+<style>
+:root{--navy:#101c3c;--blue:#2563eb;--blue2:#1d4ed8;--bg:#f3f6fc;--ink:#172554;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.top{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:-.5px}.brand span{color:#60a5fa}.top small{color:#cbd5e1}
+.shell{max-width:1180px;margin:auto;padding:28px 18px 55px}.welcome{background:linear-gradient(125deg,#101c3c,#2563eb);color:white;padding:32px;border-radius:20px;margin-bottom:24px}.welcome h1{font-size:clamp(25px,4vw,36px);margin:0 0 10px}.welcome p{color:#dbeafe;line-height:1.6;margin:0;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 5px 20px #17255408}.tile{cursor:pointer;text-align:left;color:var(--ink);transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#93c5fd}.tile .emoji{font-size:34px}.tile h2{margin:13px 0 8px}.tile p,.muted{color:var(--muted);line-height:1.6}.tile .go{display:inline-block;margin-top:15px;color:var(--blue);font-weight:bold}
+h2,h3{line-height:1.25}.section{display:none}.section.active{display:block}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.back{background:#eaf1ff;color:#1d4ed8;padding:11px 15px;border-radius:10px;font-weight:bold}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1px;color:var(--blue)}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}textarea,input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:var(--ink);outline:none}textarea:focus,input:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}textarea{resize:vertical;min-height:110px;line-height:1.5}
+.primary{background:var(--blue);color:white;padding:13px 18px;border-radius:10px;font-weight:bold}.primary:hover{background:var(--blue2)}.secondary{background:#eaf1ff;color:#1d4ed8;padding:12px 16px;border-radius:10px;font-weight:bold}.quiet{background:#f1f5f9;color:#334155;padding:12px 16px;border-radius:10px;font-weight:bold}.primary:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{font-size:13px;color:var(--muted);margin:13px 0;min-height:18px}.result{white-space:pre-wrap;line-height:1.8;background:#f5f8ff;border:1px solid #e5edff;border-radius:12px;padding:18px;margin-top:15px;overflow-wrap:anywhere}.result:empty{display:none}
+.book{max-width:850px;margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #17255412}.bookhead{padding:22px 26px;background:linear-gradient(120deg,#101c3c,#1d4ed8);color:white}.bookhead small{color:#dbeafe}.bookbody{padding:clamp(20px,5vw,42px);min-height:240px}.bookbody h2{margin-top:0}.bookfoot{padding:18px 25px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.choice{display:block;padding:14px;border:1px solid var(--line);border-radius:11px;margin:9px 0;cursor:pointer;background:white}.choice:has(input:checked){border-color:var(--blue);background:#eff6ff}.choice input{width:auto;margin-right:9px}.feedback{padding:14px;border-radius:11px;margin-top:12px;line-height:1.6}.good{background:#ecfdf5;color:#166534}.bad{background:#fff7ed;color:#9a3412}.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#2563eb;width:0;transition:width .2s}
+.hidden{display:none!important}.pill{display:inline-block;background:#eaf1ff;color:#1d4ed8;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:650px){.shell{padding:18px 13px 40px}.welcome{padding:24px}.two{grid-template-columns:1fr}.top{padding:14px 18px}.bookfoot{align-items:stretch}.bookfoot button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Aula<span>Nova</span> ✦</div>
+  <small>Tu aprendizaje, potenciado por inteligencia artificial.</small>
+</header>
+
+<main class="shell">
+  <section id="home" class="section active">
+    <div class="welcome">
+      <span class="pill">TU ESPACIO DE APRENDIZAJE</span>
+      <h1>¡Bienvenido a AulaNova! 🚀</h1>
+      <p>Aprende paso a paso, practica a tu ritmo e investiga tus tareas con ayuda de inteligencia artificial.</p>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="showSection('learn')">
+        <div class="emoji">📚</div><h2>Aprende con AulaNova</h2>
+        <p>Elige un tema, recibe una clase como si pasaras las páginas de un libro, practica y termina con una prueba.</p>
+        <span class="go">Ir a aprender →</span>
+      </button>
+      <button class="tile" onclick="showSection('research')">
+        <div class="emoji">🔎</div><h2>Investiga tus tareas</h2>
+        <p>Prepara investigaciones, resúmenes, explicaciones, esquemas y trabajos escolares.</p>
+        <span class="go">Investigar una tarea →</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="learn" class="section">
+    <div class="toolbar"><button class="back" onclick="showSection('home')">← Inicio</button><span class="eyebrow">APRENDE CON AULANOVA</span></div>
+    <div class="panel">
+      <h2>¿Qué quieres aprender hoy?</h2>
+      <p class="muted">Escribe el tema. AulaNova preparará una clase adaptada a tu nivel.</p>
+      <div class="two">
+        <div><label for="country">País</label><select id="country"><option>República Dominicana</option><option>Venezuela</option><option>Estados Unidos</option><option>Canadá</option><option>México</option><option>España</option><option>Colombia</option><option>Argentina</option><option>Chile</option><option>Perú</option><option>Otro</option></select></div>
+        <div><label for="level">Nivel educativo</label><select id="level"><option>Primaria</option><option selected>Secundaria</option><option>Bachillerato</option><option>Avanzado</option></select></div>
+      </div>
+      <label for="topic">Tema que quieres aprender</label>
+      <textarea id="topic" placeholder="Ejemplo: Enséñame a sumar desde cero..."></textarea>
+      <button class="primary" id="startLesson" onclick="startLesson()">Comenzar a aprender →</button>
+      <div class="status" id="lessonStatus"></div>
+    </div>
+    <div id="lessonBook" class="book hidden">
+      <div class="bookhead"><small>AULANOVA · TU CLASE</small><h2 id="lessonTitle">Tu lección</h2></div>
+      <div class="bookbody">
+        <div class="progress"><span id="lessonProgress"></span></div>
+        <div id="lessonText" class="result"></div>
+        <div id="lessonFeedback" class="feedback hidden"></div>
+        <div id="lessonChoices" class="actions">
+          <button class="secondary" onclick="reExplain()">No entendí, explícame otra vez</button>
+          <button class="primary" onclick="startExercises()">Seguir con ejercicios →</button>
+        </div>
+      </div>
+      <div class="bookfoot"><span id="lessonPage">Página 1</span><button class="back" onclick="showSection('learn')">Cambiar tema</button></div>
+    </div>
+    <div id="exercisePanel" class="panel hidden">
+      <span class="pill">PRÁCTICA PROGRESIVA</span><h2 id="exerciseTitle">Vamos a practicar</h2>
+      <p class="muted" id="exerciseIntro">Empezaremos con ejercicios sencillos y subiremos poco a poco el nivel.</p>
+      <div class="progress"><span id="exerciseProgress"></span></div>
+      <div id="exerciseQuestion"></div>
+      <div id="exerciseFeedback"></div>
+      <div class="actions"><button class="primary hidden" id="nextExercise" onclick="nextExercise()">Siguiente ejercicio →</button></div>
+      <div class="status" id="exerciseStatus"></div>
+    </div>
+    <div id="examPanel" class="panel hidden">
+      <span class="pill">PRUEBA PRÁCTICA</span><h2>Comprueba lo que aprendiste</h2>
+      <p class="muted">Esta prueba revisa lo aprendido durante la clase.</p>
+      <div id="examQuestions"></div>
+      <button class="primary" id="submitExam" onclick="submitExam()">Entregar prueba</button>
+      <div id="examResult" class="result"></div>
+    </div>
+  </section>
+
+  <section id="research" class="section">
+    <div class="toolbar"><button class="back" onclick="showSection('home')">← Inicio</button><span class="eyebrow">INVESTIGACIÓN ESCOLAR</span></div>
+    <div class="panel">
+      <h2>Investiga tus tareas 🔎</h2>
+      <p class="muted">Cuéntale a AulaNova qué trabajo necesitas preparar.</p>
+      <label for="researchQuestion">¿Qué necesitas investigar?</label>
+      <textarea id="researchQuestion" placeholder="Ejemplo: Investiga el sistema circulatorio y sus funciones..."></textarea>
+      <div class="two">
+        <div><label for="researchType">Tipo de trabajo</label><select id="researchType"><option>Investigación completa</option><option>Resumen</option><option>Explicación sencilla</option><option>Preguntas y respuestas</option><option>Introducción y conclusión</option><option>Esquema para exposición</option></select></div>
+        <div><label for="researchLevel">Nivel educativo</label><select id="researchLevel"><option>Primaria</option><option selected>Secundaria</option><option>Bachillerato</option><option>Avanzado</option></select></div>
+      </div>
+      <button class="primary" id="researchButton" onclick="researchTask()">Investigar tarea →</button>
+      <div class="status" id="researchStatus"></div>
+      <div id="researchResult" class="result"></div>
+    </div>
+  </section>
+  <div class="footer">AulaNova ✦ · Aprende, descubre y avanza.</div>
+</main>
+
+<script>
+const API = "https://aulanova-ia.onrender.com";
+let currentTopic = "";
+let currentLesson = "";
+let exerciseSet = [];
+let exerciseIndex = 0;
+let examSet = [];
+
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function setBusy(button,busy,label){
+  button.disabled=busy;
+  if(busy){button.dataset.old=button.textContent;button.textContent=label;}
+  else{button.textContent=button.dataset.old||button.textContent;}
+}
+async function apiPost(path,data){
+  const response=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  let result={};
+  try{result=await response.json();}catch(e){throw new Error("El servidor devolvió una respuesta que no es JSON.");}
+  if(!response.ok)throw new Error(result.error||"Error del servidor ("+response.status+").");
+  return result;
+}
+async function startLesson(){
+  const topic=document.getElementById("topic").value.trim();
+  if(!topic){alert("Escribe qué quieres aprender.");return;}
+  currentTopic=topic;
+  const btn=document.getElementById("startLesson");
+  setBusy(btn,true,"Preparando tu clase...");
+  document.getElementById("lessonStatus").textContent="AulaNova está preparando tu lección. Puede tardar unos segundos...";
+  ["exercisePanel","examPanel"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById("lessonBook").classList.add("hidden");
+  try{
+    const data=await apiPost("/api/lesson",{topic,level:document.getElementById("level").value,country:document.getElementById("country").value});
+    currentLesson=data.lesson;
+    document.getElementById("lessonTitle").textContent=data.title||topic;
+    document.getElementById("lessonText").textContent=data.lesson;
+    document.getElementById("lessonProgress").style.width="100%";
+    document.getElementById("lessonPage").textContent="Tu lección";
+    document.getElementById("lessonFeedback").classList.add("hidden");
+    document.getElementById("lessonChoices").classList.remove("hidden");
+    document.getElementById("lessonBook").classList.remove("hidden");
+    document.getElementById("lessonStatus").textContent="¡Tu clase está lista!";
+    showSection("learn");
+    document.getElementById("lessonBook").scrollIntoView({behavior:"smooth"});
+  }catch(e){document.getElementById("lessonStatus").textContent="No se pudo preparar la clase: "+e.message;}
+  finally{setBusy(btn,false);}
+}
+async function reExplain(){
+  const btn=document.querySelector("#lessonChoices .secondary");
+  setBusy(btn,true,"Preparando otra explicación...");
+  document.getElementById("lessonFeedback").classList.add("hidden");
+  try{
+    const data=await apiPost("/api/reexplain",{topic:currentTopic,previousLesson:currentLesson,level:document.getElementById("level").value});
+    currentLesson=data.lesson;
+    document.getElementById("lessonText").textContent=data.lesson;
+    document.getElementById("lessonTitle").textContent=(data.title||"Otra forma de entenderlo");
+    document.getElementById("lessonFeedback").textContent="Esta vez AulaNova explicó el tema de otra manera, con pasos más sencillos.";
+    document.getElementById("lessonFeedback").className="feedback good";
+  }catch(e){document.getElementById("lessonFeedback").textContent="No se pudo repetir la explicación: "+e.message;document.getElementById("lessonFeedback").className="feedback bad";}
+  finally{setBusy(btn,false);}
+}
+async function startExercises(){
+  const btn=document.querySelector("#lessonChoices .primary");
+  setBusy(btn,true,"Creando ejercicios...");
+  document.getElementById("exercisePanel").classList.remove("hidden");
+  document.getElementById("exerciseStatus").textContent="Preparando ejercicios desde el nivel inicial...";
+  try{
+    const data=await apiPost("/api/exercises",{topic:currentTopic,level:document.getElementById("level").value});
+    exerciseSet=data.questions;exerciseIndex=0;
+    renderExercise();
+    document.getElementById("exercisePanel").scrollIntoView({behavior:"smooth"});
+  }catch(e){document.getElementById("exerciseStatus").textContent="No se pudieron crear los ejercicios: "+e.message;}
+  finally{setBusy(btn,false);}
+}
+function renderExercise(){
+  const q=exerciseSet[exerciseIndex];
+  if(!q)return;
+  document.getElementById("exerciseTitle").textContent="Ejercicio "+(exerciseIndex+1)+" de "+exerciseSet.length+" · "+(q.difficulty||"Práctica");
+  document.getElementById("exerciseProgress").style.width=((exerciseIndex)/exerciseSet.length*100)+"%";
+  document.getElementById("exerciseFeedback").innerHTML="";
+  document.getElementById("nextExercise").classList.add("hidden");
+  const box=document.getElementById("exerciseQuestion");box.innerHTML="";
+  const title=document.createElement("h3");title.textContent=q.question;box.appendChild(title);
+  q.options.forEach((opt,i)=>{
+    const label=document.createElement("label");label.className="choice";
+    const radio=document.createElement("input");radio.type="radio";radio.name="exerciseAnswer";radio.value=i;
+    label.append(radio,document.createTextNode(opt));box.appendChild(label);
+  });
+  const check=document.createElement("button");check.className="primary";check.textContent="Comprobar respuesta";check.style.marginTop="12px";check.onclick=()=>checkExercise(check);
+  box.appendChild(check);
+}
+function checkExercise(button){
+  const selected=document.querySelector('input[name="exerciseAnswer"]:checked');
+  if(!selected){alert("Selecciona una respuesta.");return;}
+  const q=exerciseSet[exerciseIndex],correct=Number(selected.value)===q.answerIndex;
+  document.querySelectorAll('input[name="exerciseAnswer"]').forEach(x=>x.disabled=true);
+  button.disabled=true;
+  const feedback=document.getElementById("exerciseFeedback");
+  feedback.className="feedback "+(correct?"good":"bad");
+  feedback.textContent=(correct?"¡Muy bien!":"Vamos a aprender de este error. La respuesta correcta es: "+q.options[q.answerIndex]+". ")+(q.explanation||"");
+  document.getElementById("nextExercise").classList.remove("hidden");
+}
+function nextExercise(){
+  exerciseIndex++;
+  if(exerciseIndex<exerciseSet.length){renderExercise();document.getElementById("exercisePanel").scrollIntoView({behavior:"smooth"});}
+  else{document.getElementById("exerciseProgress").style.width="100%";document.getElementById("exerciseTitle").textContent="¡Práctica completada!";document.getElementById("exerciseQuestion").innerHTML="<p>Has terminado los ejercicios progresivos. Ahora puedes realizar la prueba práctica.</p><button class='primary' onclick='startExam()'>Comenzar prueba práctica →</button>";document.getElementById("exerciseFeedback").innerHTML="";}
+}
+async function startExam(){
+  const btn=document.querySelector("#exerciseQuestion button");
+  if(btn){btn.disabled=true;btn.textContent="Preparando prueba...";}
+  document.getElementById("examPanel").classList.remove("hidden");
+  document.getElementById("examQuestions").textContent="AulaNova está preparando tu prueba práctica...";
+  document.getElementById("examResult").textContent="";
+  try{
+    const data=await apiPost("/api/exam",{topic:currentTopic,level:document.getElementById("level").value});
+    examSet=data.questions;renderExam();
+    document.getElementById("examPanel").scrollIntoView({behavior:"smooth"});
+  }catch(e){document.getElementById("examQuestions").textContent="No se pudo crear la prueba: "+e.message;if(btn){btn.disabled=false;btn.textContent="Reintentar";}}
+}
+function renderExam(){
+  const box=document.getElementById("examQuestions");box.innerHTML="";
+  examSet.forEach((q,i)=>{
+    const block=document.createElement("div");block.className="question";
+    const h=document.createElement("h3");h.textContent=(i+1)+". "+q.question;block.appendChild(h);
+    q.options.forEach((opt,j)=>{
+      const label=document.createElement("label");label.className="choice";
+      const radio=document.createElement("input");radio.type="radio";radio.name="exam"+i;radio.value=j;
+      label.append(radio,document.createTextNode(opt));block.appendChild(label);
+    });box.appendChild(block);
+  });
+}
+async function submitExam(){
+  const answers=examSet.map((q,i)=>{const selected=document.querySelector('input[name="exam'+i+'"]:checked');return selected?Number(selected.value):null;});
+  if(answers.some(a=>a===null)){alert("Responde todas las preguntas antes de entregar.");return;}
+  const btn=document.getElementById("submitExam");setBusy(btn,true,"Corrigiendo...");
+  try{
+    const result=await apiPost("/api/grade",{questions:examSet,answers,scale:"0 a 100"});
+    document.getElementById("examResult").textContent="RESULTADO FINAL\nCorrectas: "+result.correct+" de "+result.total+"\nCalificación: "+result.grade+" / 100\n\n"+(result.feedback||"¡Gracias por completar tu prueba!");
+    btn.classList.add("hidden");
+  }catch(e){document.getElementById("examResult").textContent="No se pudo corregir: "+e.message;}
+  finally{setBusy(btn,false);}
+}
+async function researchTask(){
+  const question=document.getElementById("researchQuestion").value.trim();
+  if(!question){alert("Escribe qué necesitas investigar.");return;}
+  const btn=document.getElementById("researchButton");setBusy(btn,true,"Investigando...");
+  document.getElementById("researchStatus").textContent="AulaNova está preparando tu investigación...";
+  document.getElementById("researchResult").textContent="";
+  try{
+    const data=await apiPost("/api/research",{question,type:document.getElementById("researchType").value,level:document.getElementById("researchLevel").value});
+    document.getElementById("researchResult").textContent=data.result;
+    document.getElementById("researchStatus").textContent="Investigación preparada.";
+  }catch(e){document.getElementById("researchStatus").textContent="No se pudo investigar: "+e.message;}
+  finally{setBusy(btn,false);}
+}
+</script>
+</body>
+</html>
